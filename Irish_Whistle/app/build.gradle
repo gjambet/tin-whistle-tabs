@@ -18,8 +18,8 @@ android {
         applicationId "me.guillaume.tin_whistle_tabs"
         minSdkVersion 16
         targetSdkVersion 36
-        versionCode 41
-        versionName "1.9.27"
+        versionCode 42
+        versionName "1.9.28"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
