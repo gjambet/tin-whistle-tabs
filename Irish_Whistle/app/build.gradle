@@ -1,5 +1,16 @@
 apply plugin: 'com.android.application'
 
+def uploadSigning = [
+    storeFile: System.getenv('ANDROID_UPLOAD_KEYSTORE_PATH'),
+    storePassword: System.getenv('ANDROID_UPLOAD_STORE_PASSWORD'),
+    keyAlias: System.getenv('ANDROID_UPLOAD_KEY_ALIAS'),
+    keyPassword: System.getenv('ANDROID_UPLOAD_KEY_PASSWORD')
+]
+def hasUploadSigning = uploadSigning.values().every { it }
+if (uploadSigning.values().any { it } && !hasUploadSigning) {
+    throw new GradleException('Incomplete Android upload signing configuration')
+}
+
 android {
     compileSdkVersion 36
 
@@ -13,8 +24,23 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasUploadSigning) {
+            upload {
+                storeFile file(uploadSigning.storeFile)
+                storeType 'JKS'
+                storePassword uploadSigning.storePassword
+                keyAlias uploadSigning.keyAlias
+                keyPassword uploadSigning.keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasUploadSigning) {
+                signingConfig signingConfigs.upload
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
