@@ -16,6 +16,8 @@ This fork preserves the original project attribution and is maintained by Guilla
 
 Every push to `master` automatically increments the patch component of the application version, increments `versionCode`, builds the debug APK, and publishes a GitHub prerelease named after that version (for example, `1.9.13`) with a matching tag (for example, `v1.9.13`).
 
+For signed Google Play App Bundles, see the [Play release build guide](docs/play-release.md).
+
 ## ToDo
 
 * Improve flute synth
